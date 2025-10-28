@@ -1,0 +1,89 @@
+<style>
+  .ctet-download-box {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    max-width: 500px;
+    margin: auto;
+  }
+  .ctet-download-box label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .ctet-download-box select, .ctet-download-box button {
+    width: 100%;
+    padding: 8px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-top: 6px;
+  }
+  .ctet-download-box button {
+    background-color: #2c7a7b;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .ctet-download-box button:hover {
+    background-color: #225e5f;
+  }
+  .ctet-result {
+    margin-top: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+</style>
+
+<div class="ctet-download-box">
+  <h3 style="text-align:center; color:#2c7a7b;">📘 Download CTET Question Paper PDFs</h3>
+
+  <label for="yearSelect">Select Year:</label>
+  <select id="yearSelect">
+    <option value="">-- Select Year --</option>
+    <option value="2024">2024</option>
+    <option value="2023">2023</option>
+    <option value="2022">2022</option>
+    <option value="2021">2021</option>
+    <option value="2020">2020</option>
+    <option value="2019">2019</option>
+  </select>
+
+  <label for="subjectSelect">Select Paper:</label>
+  <select id="subjectSelect">
+    <option value="">-- Select Paper --</option>
+    <option value="paper1">Paper 1</option>
+    <option value="paper2">Paper 2</option>
+  </select>
+
+  <button onclick="
+    const y=document.getElementById('yearSelect').value;
+    const s=document.getElementById('subjectSelect').value;
+    const r=document.getElementById('downloadResult');
+    const l={
+      2024:{paper1:'https://testbook.com/pdf-viewer?id=668d197799789885c39056be&language=english',paper2:'https://testbook.com/pdf-viewer?id=668d21b30dbae4cfd33e4244&language=english'},
+      2023:{paper1:'https://testbook.com/pdf-viewer?id=64e1bc222bca68379bf65fe4&language=english',paper2:'https://testbook.com/pdf-viewer?id=64e21f0adc4c4cb2f01310b7&language=english'},
+      2022:{paper1:'https://testbook.com/pdf-viewer?u=blogmedia.testbook.com/blog/wp-content/uploads/2022/12/ctet-paper-1-4th-jan-2022-english-hindi-9743cfc0.pdf',paper2:'https://testbook.com/pdf-viewer?u=blogmedia.testbook.com/blog/wp-content/uploads/2022/12/ctet-paper-2-maths-science-social-science-hindi-english-1st-jan-2022-english-e441d5d7.pdf'},
+      2021:{paper1:'https://testbook.com/pdf-viewer?u=cdn.testbook.com/1755776756870-2020%20PAPER%201.pdf/1755776758.pdf',paper2:'https://testbook.com/pdf-viewer?u=cdn.testbook.com/1755776756870-2020%20PAPER%202.pdf/1755776758.pdf'},
+      2020:{paper1:'https://testbook.com/pdf-viewer?u=blogmedia.testbook.com/blog/wp-content/uploads/2022/10/01_p1_main_21jan-2021-17284251.pdf',paper2:'https://testbook.com/pdf-viewer?u=blogmedia.testbook.com/blog/wp-content/uploads/2022/10/01_p2_main_21jan-2020-2021-0903647c.pdf'},
+      2019:{paper1:'https://testbook.com/pdf-viewer?u=cdn.testbook.com/1756119662837-CTET%202019%20Paper%202%20July.pdf/1756119664.pdf',paper2:'https://testbook.com/pdf-viewer?u=cdn.testbook.com/1756119744570-CTET%202019%20Paper%202%20July.pdf/1756119745.pdf'}
+    };
+    if(!y||!s){
+      r.innerHTML='⚠️ Please select both Year and Paper.';
+      r.style.color='red';
+    } else if(l[y]&&l[y][s]){
+      r.innerHTML='✅ Downloading '+y+' '+s.toUpperCase()+'...';
+      r.style.color='#2c7a7b';
+      window.open(l[y][s],'_blank');
+    } else {
+      r.innerHTML='❌ No PDF available for this combination.';
+      r.style.color='red';
+    }
+  ">Download PDF</button>
+
+  <div id="downloadResult" class="ctet-result"></div>
+</div>
